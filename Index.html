@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Security-Policy" content="frame-ancestors *;">
+<title>DSV Air &amp; Sea — LCL Service Catalogue</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#060C18;--blue:#003A78;--blue2:#1A56A0;--blue3:#3B82C4;--blue4:#6AA8DC;
+  --teal2:#1A9BBF;--gold2:#F0A830;--green2:#2D8A44;
+  --slate:#8AA4BF;--white:#F4F8FC;
+  --text:#EEF2F7;--text2:#9DB8CE;--text3:#5E7E99;
+  --border:rgba(168,196,224,0.1);--border2:rgba(168,196,224,0.2);
+  --ff:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+html,body{
+  min-height:100%;
+  background:linear-gradient(180deg,#040810 0%,#060C18 40%,#04080F 100%);
+  color:var(--text);font-family:var(--ff);font-size:14px;line-height:1.6;
+}
+.outer{max-width:1400px;margin:0 auto;padding:0 24px 60px}
+
+/* ── HEADER ── */
+.hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 0 18px;border-bottom:0.5px solid var(--border2);
+  flex-wrap:wrap;gap:12px;
+}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-mark{
+  height:40px;padding:0 20px;background:var(--blue);
+  display:flex;align-items:center;
+  font-size:20px;letter-spacing:3px;color:#fff;font-weight:700;border-radius:3px;
+}
+.logo-txt{font-size:11px;letter-spacing:2px;color:var(--slate);text-transform:uppercase;line-height:1.5}
+.record-count{font-size:11px;color:var(--text3);letter-spacing:.5px}
+.record-count span{color:var(--blue3);font-weight:600}
+
+/* ── SEARCH + FILTERS ── */
+.search-section{
+  padding:14px 0 10px;
+  background:rgba(6,12,24,0.98);
+  border-bottom:0.5px solid var(--border);
+  padding:14px 0 10px;
+}
+.search-wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search-box{position:relative;flex:1;min-width:240px}
+.search-box input{
+  width:100%;padding:10px 36px 10px 40px;
+  background:rgba(13,31,60,0.95);border:1px solid var(--border2);
+  border-radius:6px;color:var(--text);font-size:13px;font-family:var(--ff);
+  outline:none;transition:border-color .2s;
+}
+.search-box input:focus{border-color:var(--blue3)}
+.search-box input::placeholder{color:var(--text3)}
+.s-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;pointer-events:none}
+.clr-btn{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--text3);cursor:pointer;
+  font-size:15px;padding:2px 4px;display:none;line-height:1;font-family:var(--ff);
+}
+.clr-btn.show{display:block}
+.search-count{font-size:12px;color:var(--text3);white-space:nowrap;min-width:70px}
+
+.filter-bar{display:flex;gap:8px;padding:10px 0 0;flex-wrap:wrap;align-items:center}
+.flbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);white-space:nowrap;margin-right:2px;font-weight:600}
+.fgrp{display:flex;gap:5px;flex-wrap:wrap}
+.f-btn{
+  padding:5px 12px;border-radius:999px;font-size:11px;font-weight:500;
+  border:1px solid var(--border2);background:transparent;
+  color:var(--text2);cursor:pointer;transition:all .15s;white-space:nowrap;font-family:var(--ff);
+}
+.f-btn:hover{border-color:var(--blue3);color:var(--white)}
+.f-btn.on{color:#fff;border-color:transparent}
+.f-btn.on.ph-all{background:#003A78}
+.f-btn.on.ph-orig{background:#0E4B8A}
+.f-btn.on.ph-mc{background:#1A5C2A}
+.f-btn.on.ph-dest{background:#6B4500}
+.f-btn.on.tr-inc{background:rgba(26,86,160,0.6);border:1px solid rgba(59,130,196,.5)!important}
+.f-btn.on.tr-vas{background:rgba(26,92,42,0.6);border:1px solid rgba(45,138,68,.5)!important}
+.f-btn.on.tr-sur{background:rgba(107,69,0,0.6);border:1px solid rgba(200,134,10,.5)!important}
+.f-btn.on.tr-sit{background:rgba(138,26,26,0.5);border:1px solid rgba(196,59,59,.5)!important}
+.dvdr{width:1px;height:18px;background:var(--border2);margin:0 4px;flex-shrink:0}
+
+.subcat-row{padding:8px 0 2px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.sc-pill{
+  padding:3px 9px;border-radius:4px;font-size:11px;
+  border:1px solid var(--border);background:rgba(168,196,224,0.04);
+  color:var(--text3);cursor:pointer;transition:all .12s;font-family:var(--ff);
+}
+.sc-pill:hover{border-color:var(--border2);color:var(--text2)}
+.sc-pill.on{background:rgba(59,130,196,0.15);border-color:rgba(59,130,196,0.4);color:var(--blue4)}
+.sc-more{font-size:11px;color:var(--blue3);cursor:pointer;padding:3px 6px;white-space:nowrap;background:none;border:none;font-family:var(--ff)}
+
+/* ── STATS BAR ── */
+.stats-bar{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin:14px 0 10px}
+.stat{flex:1;padding:10px 12px;border-right:1px solid var(--border);background:rgba(0,58,120,0.05);text-align:center}
+.stat:last-child{border-right:none}
+.stat-n{font-size:22px;font-weight:700;color:var(--blue3);line-height:1}
+.stat-l{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);margin-top:1px}
+
+/* ── RESULTS HEADER ── */
+.results-hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 0;flex-wrap:wrap;gap:8px}
+.res-title{font-size:13px;color:var(--text2)}
+.res-title strong{color:var(--white);font-weight:600}
+.sort-row{display:flex;gap:5px;align-items:center}
+.sort-lbl{font-size:11px;color:var(--text3)}
+.sort-btn{
+  padding:4px 9px;border-radius:4px;font-size:11px;
+  border:1px solid var(--border);background:transparent;
+  color:var(--text2);cursor:pointer;transition:all .12s;font-family:var(--ff);
+}
+.sort-btn.on{background:rgba(59,130,196,.15);border-color:rgba(59,130,196,.3);color:var(--blue4)}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{background:rgba(0,58,120,0.2)}
+th{
+  padding:11px 13px;text-align:left;font-size:10px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--slate);
+  border-bottom:1px solid var(--border2);white-space:nowrap;
+  font-family:var(--ff);user-select:none;
+}
+th.sortable{cursor:pointer}
+th.sortable:hover{color:var(--blue4)}
+.sarr{margin-left:4px;opacity:.5;font-size:9px}
+th.sa .sarr::after{content:"▲"}
+th.sd .sarr::after{content:"▼"}
+th:not(.sa):not(.sd) .sarr::after{content:"⇅"}
+
+tbody tr{border-bottom:1px solid var(--border);transition:background .1s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:rgba(59,130,196,0.05)}
+tbody tr.expanded-row{background:rgba(0,58,120,0.1)}
+td{padding:10px 13px;vertical-align:top}
+
+/* Service name cell */
+td.svc{color:var(--white);font-weight:500;min-width:200px;max-width:260px;vertical-align:middle}
+
+/* ── CHARGE CODE PILLS ── */
+td.codes{min-width:180px;vertical-align:middle}
+.codes-wrap{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.cc-pill{
+  display:inline-block;padding:2px 7px;
+  background:rgba(0,58,120,0.3);
+  border:1px solid rgba(59,130,196,0.35);
+  border-radius:4px;
+  font-size:11px;font-weight:700;letter-spacing:.8px;
+  color:var(--blue4);white-space:nowrap;font-family:var(--ff);
+  transition:all .12s;cursor:default;
+}
+.cc-pill.hl{background:rgba(240,168,48,0.25);border-color:rgba(240,168,48,.5);color:var(--gold2)}
+
+/* Sub-category, tier, phase cells */
+td.sub{color:var(--text2);font-size:12px;max-width:170px;vertical-align:middle}
+td.ph-cell{white-space:nowrap;vertical-align:middle}
+td.trig{color:var(--text2);font-size:12px;max-width:280px;vertical-align:middle}
+
+/* ── TIER + PHASE PILLS ── */
+.tier-pill{
+  display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;
+  font-weight:600;letter-spacing:.5px;white-space:nowrap;border:1px solid;
+}
+.t-inc{background:rgba(26,86,160,0.2);color:#7AB8E8;border-color:rgba(59,130,196,.3)}
+.t-vas{background:rgba(26,92,42,0.2);color:#6DC88A;border-color:rgba(45,138,68,.3)}
+.t-sur{background:rgba(200,134,10,0.15);color:#F0C060;border-color:rgba(200,134,10,.3)}
+.t-sit{background:rgba(196,59,59,0.15);color:#E88080;border-color:rgba(196,59,59,.3)}
+.phase-pill{
+  display:inline-block;padding:2px 8px;border-radius:4px;
+  font-size:10px;font-weight:600;letter-spacing:.5px;white-space:nowrap;border:1px solid;
+}
+.p-orig{background:rgba(14,75,138,0.25);color:#7AB0E0;border-color:rgba(26,106,181,.35)}
+.p-mc{background:rgba(26,92,42,0.2);color:#6DC88A;border-color:rgba(45,138,68,.3)}
+.p-dest{background:rgba(107,69,0,0.25);color:#F0A830;border-color:rgba(200,134,10,.3)}
+
+/* ── EXPAND BUTTON + PANEL ── */
+.exp-btn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--text3);cursor:pointer;padding:4px 10px;
+  border-radius:4px;font-size:11px;transition:all .12s;
+  white-space:nowrap;font-family:var(--ff);vertical-align:middle;
+}
+.exp-btn:hover{background:rgba(59,130,196,.12);border-color:rgba(59,130,196,.3);color:var(--blue4)}
+.exp-row{display:none;background:rgba(0,12,35,0.7)}
+.exp-row.show{display:table-row}
+.exp-row td{padding:16px 20px;border-bottom:1px solid var(--border)}
+.exp-inner{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.exp-field label{
+  display:block;font-size:10px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--text3);margin-bottom:5px;font-weight:600;
+}
+.exp-field p{color:var(--text2);font-size:13px;line-height:1.6}
+.exp-codes{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.exp-cc{
+  display:inline-block;padding:3px 10px;
+  background:rgba(0,58,120,0.35);
+  border:1px solid rgba(59,130,196,0.4);
+  border-radius:5px;
+  font-size:12px;font-weight:700;letter-spacing:1px;
+  color:var(--blue4);font-family:var(--ff);
+}
+.exp-trigger{grid-column:1/-1}
+
+/* ── SEARCH HIGHLIGHT ── */
+mark{background:rgba(240,168,48,0.3);color:var(--white);border-radius:2px;padding:0 1px}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:50px 20px;color:var(--text3)}
+.empty p{font-size:14px;margin-bottom:6px}
+.empty small{font-size:12px}
+
+@media(max-width:768px){
+  .outer{padding:0 12px 40px}
+  .search-section{margin:0 -12px;padding:12px 12px 8px}
+  .exp-inner{grid-template-columns:1fr}
+  td.trig{display:none}th:nth-child(6){display:none}
+}
+</style>
+</head>
+<body>
+<div class="outer">
+
+<div class="hdr">
+  <div class="logo">
+    <div class="logo-mark">DSV</div>
+    <div class="logo-txt">Air &amp; Sea<br>LCL Service Catalogue</div>
+  </div>
+  <div class="record-count">
+    Operational view &nbsp;&middot;&nbsp;
+    <span id="svc-count">114</span> services &nbsp;&middot;&nbsp;
+    <span id="code-count">607</span> charge codes
+  </div>
+</div>
+
+<div class="search-section">
+  <div class="search-wrap">
+    <div class="search-box">
+      <span class="s-icon">&#128269;</span>
+      <input type="text" id="search-input" placeholder="Search service names, charge codes, triggers, sub-categories..." autocomplete="off" spellcheck="false">
+      <button class="clr-btn" id="clr-btn" title="Clear">&times;</button>
+    </div>
+    <div class="search-count" id="search-count"></div>
+  </div>
+
+  <div class="filter-bar">
+    <span class="flbl">Phase</span>
+    <div class="fgrp" id="phase-filters">
+      <button class="f-btn on ph-all" data-phase="all">All phases</button>
+      <button class="f-btn ph-orig" data-phase="Origin">Origin</button>
+      <button class="f-btn ph-mc" data-phase="Main Carriage">Main Carriage</button>
+      <button class="f-btn ph-dest" data-phase="Destination">Destination</button>
+    </div>
+    <div class="dvdr"></div>
+    <span class="flbl">Tier</span>
+    <div class="fgrp" id="tier-filters">
+      <button class="f-btn on" data-tier="all">All tiers</button>
+      <button class="f-btn tr-inc" data-tier="Included by default">Included</button>
+      <button class="f-btn tr-vas" data-tier="Value-added services">Value-added</button>
+      <button class="f-btn tr-sur" data-tier="Surcharges">Surcharges</button>
+      <button class="f-btn tr-sit" data-tier="Situational charges">Situational</button>
+    </div>
+  </div>
+
+  <div class="subcat-row">
+    <span class="flbl">Category</span>
+    <div id="sc-pills"></div>
+    <button class="sc-more" id="sc-more" style="display:none"></button>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-n" id="s-svcs">114</div><div class="stat-l">Services</div></div>
+  <div class="stat"><div class="stat-n" id="s-codes">607</div><div class="stat-l">Codes</div></div>
+  <div class="stat"><div class="stat-n" id="s-inc">-</div><div class="stat-l">Included</div></div>
+  <div class="stat"><div class="stat-n" id="s-vas">-</div><div class="stat-l">Value-added</div></div>
+  <div class="stat"><div class="stat-n" id="s-sur">-</div><div class="stat-l">Surcharges</div></div>
+  <div class="stat"><div class="stat-n" id="s-sit">-</div><div class="stat-l">Situational</div></div>
+</div>
+
+<div class="results-hdr">
+  <div class="res-title" id="res-title">Showing <strong>114</strong> services</div>
+  <div class="sort-row">
+    <span class="sort-lbl">Sort:</span>
+    <button class="sort-btn on" data-sort="phase">Phase</button>
+    <button class="sort-btn" data-sort="service_name">Service</button>
+    <button class="sort-btn" data-sort="tier">Tier</button>
+    <button class="sort-btn" data-sort="sub_category">Sub-category</button>
+  </div>
+</div>
+
+<div class="tbl-wrap" id="tbl-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="sortable" data-col="service_name">Service name <span class="sarr"></span></th>
+        <th>Charge codes</th>
+        <th class="sortable" data-col="sub_category">Sub-category <span class="sarr"></span></th>
+        <th class="sortable" data-col="tier">Tier <span class="sarr"></span></th>
+        <th class="sortable" data-col="phase">Phase <span class="sarr"></span></th>
+        <th class="sortable" data-col="trigger">Trigger / condition <span class="sarr"></span></th>
+        <th>Detail</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+<div class="empty" id="empty-state" style="display:none">
+  <p>&#128270; No services match your search</p>
+  <small>Try adjusting the filters or using different keywords</small>
+</div>
+
+</div>
+
+
+<script>
+// Polyfill Element.closest() for Teams WebView compatibility
+if (!Element.prototype.closest) {
+  Element.prototype.closest = function(selector) {
+    var el = this;
+    while (el && el.nodeType === 1) {
+      if (el.matches ? el.matches(selector) : el.msMatchesSelector(selector)) return el;
+      el = el.parentElement || el.parentNode;
+    }
+    return null;
+  };
+}
+if (!Element.prototype.matches) {
+  Element.prototype.matches = Element.prototype.msMatchesSelector || Element.prototype.webkitMatchesSelector;
+}
+</script>
+<script>
+var RAW=[{"service_name":"Rate quotation & routing","charge_codes":["GWF","FFF","LSE"],"charge_codes_str":"GWF, FFF, LSE","sub_category":"Quotation & booking","tier":"Included by default","trigger":"Every LCL shipment \u2014 first touchpoint for all service types","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Booking confirmation & shipping instructions","charge_codes":["BKG","OAS","BOL","MNF"],"charge_codes_str":"BKG, OAS, BOL, MNF","sub_category":"Quotation & booking","tier":"Included by default","trigger":"Every shipment \u2014 the commercial commitment and revenue recognition point","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"CFS cargo receival & weight/measure verification","charge_codes":["CFS","WVE","SOL","LDG"],"charge_codes_str":"CFS, WVE, SOL, LDG","sub_category":"CFS \u2014 receival & consolidation","tier":"Included by default","trigger":"Every LCL shipment \u2014 mandatory operational entry point at CFS","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Cargo screening & security","charge_codes":["SCF","XRA"],"charge_codes_str":"SCF, XRA","sub_category":"CFS \u2014 receival & consolidation","tier":"Included by default","trigger":"Every shipment \u2014 mandatory port and carrier security requirement","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"LCL consolidation & container stuffing","charge_codes":["CFS","LSE","SXX","SOL"],"charge_codes_str":"CFS, LSE, SXX, SOL","sub_category":"CFS \u2014 receival & consolidation","tier":"Included by default","trigger":"Every LCL shipment \u2014 the defining core service of the LCL product","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Export documentation & house B/L issuance","charge_codes":["BOL","OAS","EDO","ADE","MNF"],"charge_codes_str":"BOL, OAS, EDO, ADE, MNF","sub_category":"Documentation","tier":"Included by default","trigger":"Every shipment \u2014 document issuance is a mandatory pre-departure requirement","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Invoice & billing","charge_codes":["IVF","ADE","CFO"],"charge_codes_str":"IVF, ADE, CFO","sub_category":"Documentation","tier":"Included by default","trigger":"Every shipment \u2014 post-vessel departure or pre-agreed billing milestone","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Origin port handling & vessel loading","charge_codes":["THE","HDE","WHE","ISE","FFE","SXX"],"charge_codes_str":"THE, HDE, WHE, ISE, FFE, SXX","sub_category":"Origin port & loading","tier":"Included by default","trigger":"Every shipment \u2014 origin port charges always apply regardless of cargo type","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Shipment visibility & milestone tracking","charge_codes":["FMF","OMF","ADE"],"charge_codes_str":"FMF, OMF, ADE","sub_category":"Track & trace","tier":"Included by default","trigger":"Every shipment \u2014 continuous from booking through vessel departure","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Door collection & pre-carriage","charge_codes":["PIC","PII","INL","DRA","BTC"],"charge_codes_str":"PIC, PII, INL, DRA, BTC","sub_category":"Collection & transport","tier":"Value-added services","trigger":"Door-to-Door, Door-to-Port, or Warehouse-to-Warehouse service type only","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Export customs brokerage","charge_codes":["BRO","ECC","CDC","CTF","CEE","CFO","CTR"],"charge_codes_str":"BRO, ECC, CDC, CTF, CEE, CFO, CTR","sub_category":"Customs & compliance","tier":"Value-added services","trigger":"Customer does not hold in-house export broker licence or elects customs management","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Certificate of origin & trade documents","charge_codes":["COO","LEG","ALD","ALF","CIF"],"charge_codes_str":"COO, LEG, ALD, ALF, CIF","sub_category":"Customs & compliance","tier":"Value-added services","trigger":"FTA preferential tariff requirement, customer request, or destination country mandate","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Export packing, crating & palletising","charge_codes":["PKG","PLT","MAN","ASF","LAO","LDG"],"charge_codes_str":"PKG, PLT, MAN, ASF, LAO, LDG","sub_category":"Packing & cargo preparation","tier":"Value-added services","trigger":"Customer request or cargo requires export-standard packing for safe transit","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Fumigation & ISPM-15 treatment","charge_codes":["FUM"],"charge_codes_str":"FUM","sub_category":"Packing & cargo preparation","tier":"Value-added services","trigger":"Wooden packaging present and/or destination country phytosanitary requirement applies","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Cargo labelling & re-marking","charge_codes":["LBL"],"charge_codes_str":"LBL","sub_category":"Packing & cargo preparation","tier":"Value-added services","trigger":"Customer request or destination compliance requirement for labelling standards","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Pre-shipment inspection & survey","charge_codes":["SUE","CQF","GPS"],"charge_codes_str":"SUE, CQF, GPS","sub_category":"Packing & cargo preparation","tier":"Value-added services","trigger":"Customer request, letter of credit requirement, or government/regulatory mandate","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Dangerous goods management","charge_codes":["DGD","DGF","DGR","DAF","LSM"],"charge_codes_str":"DGD, DGF, DGR, DAF, LSM","sub_category":"Dangerous goods","tier":"Value-added services","trigger":"IMDG-classified dangerous goods \u2014 all DG classes subject to carrier and CFS acceptance","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Temperature-controlled LCL (reefer)","charge_codes":["RPO","GEN","TMP","CLE","DRI","DRR"],"charge_codes_str":"RPO, GEN, TMP, CLE, DRI, DRR","sub_category":"Specialty handling","tier":"Value-added services","trigger":"Temperature-sensitive cargo declared \u2014 pharma, perishables, or climate-sensitive goods","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Cargo insurance \u2014 elected cover","charge_codes":["EIN","LCE","ECP","DPO","ADV","FLE"],"charge_codes_str":"EIN, LCE, ECP, DPO, ADV, FLE","sub_category":"Specialty handling","tier":"Value-added services","trigger":"Customer elects insurance cover at time of booking","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Garments on hanger (GOH)","charge_codes":["GOH"],"charge_codes_str":"GOH","sub_category":"Specialty handling","tier":"Value-added services","trigger":"Fashion or retail shipments where garments must travel on hanger","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Origin warehousing & storage","charge_codes":["STE","IOC","WRF","WVA","WOH","WHN","WFL","WPL","WAD"],"charge_codes_str":"STE, IOC, WRF, WVA, WOH, WHN, WFL, WPL, WAD","sub_category":"Warehousing & distribution","tier":"Value-added services","trigger":"Customer requires pre-consolidation storage or Warehouse-to-Warehouse service type","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Pick, pack & fulfilment","charge_codes":["PAP","CPI","FPI","LPI","ASF","PLT","PLI"],"charge_codes_str":"PAP, CPI, FPI, LPI, ASF, PLT, PLI","sub_category":"Warehousing & distribution","tier":"Value-added services","trigger":"Customer requires fulfilment or distribution services at origin before consolidation","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"BAF, fuel & bunker surcharges","charge_codes":["BAF","EBF","LSF","SFF","EES","EFE","SAF","ETS"],"charge_codes_str":"BAF, EBF, LSF, SFF, EES, EFE, SAF, ETS","sub_category":"Ocean freight","tier":"Surcharges","trigger":"Every ocean shipment \u2014 carrier-specific rates and validity periods apply","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"PSS, GRI & market rate surcharges","charge_codes":["PSS","GRI","OCS","CAF","CNL","VAO","CCF"],"charge_codes_str":"PSS, GRI, OCS, CAF, CNL, VAO, CCF","sub_category":"Ocean freight","tier":"Surcharges","trigger":"Carrier announcement \u2014 seasonal, market-driven, or currency-driven events","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"War risk, canal & route surcharges","charge_codes":["WAR","SCS","PCS","GAD","KNS","LWS","ERC","ERI"],"charge_codes_str":"WAR, SCS, PCS, GAD, KNS, LWS, ERC, ERI","sub_category":"Ocean freight","tier":"Surcharges","trigger":"Route-specific \u2014 active geo-political or environmental event or carrier announcement","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Carbon & decarbonisation surcharges","charge_codes":["COF","FCO","SCO","SAF"],"charge_codes_str":"COF, FCO, SCO, SAF","sub_category":"Ocean freight","tier":"Surcharges","trigger":"Customer voluntary election or mandatory EU ETS carrier pass-through","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Origin THC & port charges","charge_codes":["THE","HDE","WHE","ISE","FFE","LHA","TIO","PCE"],"charge_codes_str":"THE, HDE, WHE, ISE, FFE, LHA, TIO, PCE","sub_category":"Port & terminal","tier":"Surcharges","trigger":"Every shipment \u2014 origin port charges always apply","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Pre-carriage fuel & road surcharges","charge_codes":["IFS","FSC","EFE","DSO","DSE","EMO","MAE","NAE","CLT"],"charge_codes_str":"IFS, FSC, EFE, DSO, DSE, EMO, MAE, NAE, CLT","sub_category":"Pre-carriage & road","tier":"Surcharges","trigger":"Pre-carriage road leg included in service type \u2014 condition-dependent on route","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Export regulatory & security filing surcharges","charge_codes":["AES","ECS","ENS","RCG","MNF","MPE","ICS","ARE","WGE","HME","SEF","PIP","TAO","TSA","ACI"],"charge_codes_str":"AES, ECS, ENS, RCG, MNF, MPE, ICS, ARE, WGE, HME, SEF, PIP, TAO, TSA, ACI","sub_category":"Regulatory filings","tier":"Surcharges","trigger":"All exports \u2014 jurisdiction and security programme specific","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Oversize, special equipment & DG carrier surcharges","charge_codes":["LSU","NSC","HCF","EQP","CRE","LSM","HWS","DGO","SEC"],"charge_codes_str":"LSU, NSC, HCF, EQP, CRE, LSM, HWS, DGO, SEC","sub_category":"Cargo characteristics","tier":"Surcharges","trigger":"Cargo dimensions, weight, stackability, or DG classification fall outside standard parameters","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Late gate-in charge","charge_codes":["LGI"],"charge_codes_str":"LGI","sub_category":"CFS events","tier":"Situational charges","trigger":"Cargo arrives at CFS after the published sailing cutoff for the booked vessel","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"CFS storage \u2014 origin","charge_codes":["STE","IOC"],"charge_codes_str":"STE, IOC","sub_category":"CFS events","tier":"Situational charges","trigger":"Cargo exceeds CFS free-time window or is placed on hold pending resolution","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Demurrage & detention \u2014 origin","charge_codes":["DMO","DDO","DEO"],"charge_codes_str":"DMO, DDO, DEO","sub_category":"CFS events","tier":"Situational charges","trigger":"Container or equipment held beyond carrier free-time allowance at origin","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"B/L amendment & correction charges","charge_codes":["BLF","MAF","CCA","SBL","MBF","STM"],"charge_codes_str":"BLF, MAF, CCA, SBL, MBF, STM","sub_category":"Documentation events","tier":"Situational charges","trigger":"Post-issuance B/L changes, cargo resale in transit, or charges correction required","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Courier, admin & communication charges","charge_codes":["MES","COE","LCH","XTR","DBF","CME","STM"],"charge_codes_str":"MES, COE, LCH, XTR, DBF, CME, STM","sub_category":"Documentation events","tier":"Situational charges","trigger":"Physical document dispatch, L/C transaction, disbursement outlay, or cross-trade arrangement","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Authority inspection & examination charges","charge_codes":["CTF","AOM","PDI","MIC","QUE","SUE"],"charge_codes_str":"CTF, AOM, PDI, MIC, QUE, SUE","sub_category":"Authority & inspection events","tier":"Situational charges","trigger":"Authority direction, random selection, security alert, or quarantine trigger \u2014 unscheduled","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"After-hours, attendant & wait-time charges","charge_codes":["AHH","ATO","TBE","WTE"],"charge_codes_str":"AHH, ATO, TBE, WTE","sub_category":"Authority & inspection events","tier":"Situational charges","trigger":"Operations fall outside standard hours, driver wait exceeds free time, or supervised handling required","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Escort & high-value security charges","charge_codes":["ESA","ESC","HVO"],"charge_codes_str":"ESA, ESC, HVO","sub_category":"Authority & inspection events","tier":"Situational charges","trigger":"Cargo value exceeds threshold or cargo nature requires physical security escort","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Equipment, container & chassis adjustments","charge_codes":["CEM","CLF","CMF","CRF","CHI","EIE","PRE"],"charge_codes_str":"CEM, CLF, CMF, CRF, CHI, EIE, PRE","sub_category":"Equipment & container events","tier":"Situational charges","trigger":"Non-standard equipment, remote pickup requiring repositioning, or extended equipment use beyond standard agreement","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Situational regulatory & disbursement charges","charge_codes":["AQA","QUE","DBF","BKC","MIE","RWC"],"charge_codes_str":"AQA, QUE, DBF, BKC, MIE, RWC","sub_category":"Equipment & container events","tier":"Situational charges","trigger":"Authority directive, specific trade lane requirement, forwarder disbursement on customer's behalf, or exceptional circumstance","phase":"Origin","cw1_group":"Origin (ORG)"},{"service_name":"Ocean freight \u2014 LCL W/M rated","charge_codes":["FRT","LSC","LSE","GWF"],"charge_codes_str":"FRT, LSC, LSE, GWF","sub_category":"Ocean freight & B/L","tier":"Included by default","trigger":"Every LCL shipment \u2014 applied from vessel departure to destination port","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Master B/L & carrier documentation","charge_codes":["BOL","FFF"],"charge_codes_str":"BOL, FFF","sub_category":"Ocean freight & B/L","tier":"Included by default","trigger":"Every shipment \u2014 MBL is the document of title for the consolidated container","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"LCL service charge \u2014 destination","charge_codes":["LSC"],"charge_codes_str":"LSC","sub_category":"Ocean freight & B/L","tier":"Included by default","trigger":"Every LCL shipment \u2014 destination component of the LCL service charge","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Real-time vessel tracking & ETA management","charge_codes":["FMF","OMF"],"charge_codes_str":"FMF, OMF","sub_category":"Vessel tracking & transit visibility","tier":"Included by default","trigger":"Every shipment \u2014 continuous from vessel departure until destination port arrival","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Pre-arrival notification to destination","charge_codes":["FMF","OMF","BOL"],"charge_codes_str":"FMF, OMF, BOL","sub_category":"Vessel tracking & transit visibility","tier":"Included by default","trigger":"Every shipment \u2014 triggered when vessel ETA reaches the pre-arrival notification window","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Freight invoice issuance","charge_codes":["IVF","FFF","GWF"],"charge_codes_str":"IVF, FFF, GWF","sub_category":"Invoicing & documentation","tier":"Included by default","trigger":"Every shipment \u2014 post-vessel departure or pre-agreed billing trigger","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Pre-arrival customs filing \u2014 destination","charge_codes":["AMI","AMF","ACD","RCC","MPI","CEI","ENI"],"charge_codes_str":"AMI, AMF, ACD, RCC, MPI, CEI, ENI","sub_category":"Regulatory & compliance filings","tier":"Included by default","trigger":"Every shipment \u2014 destination-specific regulatory requirement filed during transit","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"ISF 10+2 transmission \u2014 USA","charge_codes":["ISF","IFE","ISB"],"charge_codes_str":"ISF, IFE, ISB","sub_category":"Regulatory & compliance filings","tier":"Included by default","trigger":"USA-destined shipments only \u2014 CBP mandatory throughout transit","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Cargo insurance \u2014 in-transit cover","charge_codes":["EIN","IIN","LCE","ICP","DPO","ADV","ICL"],"charge_codes_str":"EIN, IIN, LCE, ICP, DPO, ADV, ICL","sub_category":"Cargo protection & insurance","tier":"Value-added services","trigger":"Customer elected insurance cover at booking \u2014 cover is continuous through transit","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"ISF bond management \u2014 USA","charge_codes":["ISB","CBF","SBF","ITE"],"charge_codes_str":"ISB, CBF, SBF, ITE","sub_category":"Regulatory & compliance","tier":"Value-added services","trigger":"USA-destined shipments \u2014 bond is a CBP requirement maintained through transit","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Pre-clearance & advance customs preparation","charge_codes":["CCL","CDF","CEI","AIC","PMT","TDO","ITE","FTZ"],"charge_codes_str":"CCL, CDF, CEI, AIC, PMT, TDO, ITE, FTZ","sub_category":"Regulatory & compliance","tier":"Value-added services","trigger":"Customer elects advance customs preparation to accelerate release at destination","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Enhanced transit visibility & reporting","charge_codes":["FMF","OMF","DME","XTR","TPY"],"charge_codes_str":"FMF, OMF, DME, XTR, TPY","sub_category":"Cargo visibility & management","tier":"Value-added services","trigger":"Customer elects premium visibility product or cross-trade control tower arrangement","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Temperature monitoring \u2014 reefer in transit","charge_codes":["RPC","TRC","DBG"],"charge_codes_str":"RPC, TRC, DBG","sub_category":"Cargo visibility & management","tier":"Value-added services","trigger":"Temperature-sensitive cargo \u2014 pharma, perishables, or climate-sensitive goods in transit","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Transshipment management","charge_codes":["TRC","TRS","ONO","OHC"],"charge_codes_str":"TRC, TRS, ONO, OHC","sub_category":"Specialised cargo management","tier":"Value-added services","trigger":"Trade lanes requiring transshipment at an intermediate hub port","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Cargo finance & disbursement management","charge_codes":["DBF","CCF","SIC","KBB"],"charge_codes_str":"DBF, CCF, SIC, KBB","sub_category":"Specialised cargo management","tier":"Value-added services","trigger":"Customer requires disbursement advance or collect freight arrangement","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"BAF & bunker surcharges","charge_codes":["BAF","EBF","LSF","SFF","EES","FSC"],"charge_codes_str":"BAF, EBF, LSF, SFF, EES, FSC","sub_category":"Fuel & energy","tier":"Surcharges","trigger":"Every ocean shipment \u2014 carrier-specific; rates and validity periods published per trade lane","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Sustainability & decarbonisation surcharges","charge_codes":["SAF","ETS","COF","FCO","SCO"],"charge_codes_str":"SAF, ETS, COF, FCO, SCO","sub_category":"Fuel & energy","tier":"Surcharges","trigger":"Every ocean shipment \u2014 mandatory EU ETS; voluntary green logistics charges on customer election","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"PSS, GRI & ocean constraint surcharges","charge_codes":["PSS","GRI","OCS","HCF","CCF","SCC"],"charge_codes_str":"PSS, GRI, OCS, HCF, CCF, SCC","sub_category":"Ocean rate adjustments","tier":"Surcharges","trigger":"Carrier announcement \u2014 seasonal, market-driven, capacity-driven, or commodity-specific","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Currency adjustment factor","charge_codes":["CAF","VAO"],"charge_codes_str":"CAF, VAO","sub_category":"Ocean rate adjustments","tier":"Surcharges","trigger":"Trade lane specific \u2014 carrier-imposed CAF where currency exposure exists; VAO per origin country tax regulations","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"War risk & conflict zone surcharges","charge_codes":["WAR","ERI","ERC"],"charge_codes_str":"WAR, ERI, ERC","sub_category":"Route & security","tier":"Surcharges","trigger":"Route-specific \u2014 active carrier designation of conflict or high-risk zone on the vessel routing","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Canal & waterway surcharges","charge_codes":["SCS","PCS","KNS","GAD","LWS","SBC"],"charge_codes_str":"SCS, PCS, KNS, GAD, LWS, SBC","sub_category":"Route & security","tier":"Surcharges","trigger":"Route-specific \u2014 applied when vessel routing confirms canal transit or waterway restriction event","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Port congestion & overseas handling surcharges","charge_codes":["PCO","OHC","PRS","THG"],"charge_codes_str":"PCO, OHC, PRS, THG","sub_category":"Route & security","tier":"Surcharges","trigger":"Carrier announcement \u2014 active port congestion or transshipment hub handling on the trade lane","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Security surcharges","charge_codes":["SEC","CPT","HME"],"charge_codes_str":"SEC, CPT, HME","sub_category":"Route & security","tier":"Surcharges","trigger":"Carrier-specific and destination-specific security programme requirements","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Dangerous goods carrier surcharge \u2014 in transit","charge_codes":["DGO","SEC","EQP"],"charge_codes_str":"DGO, SEC, EQP","sub_category":"Cargo characteristics","tier":"Surcharges","trigger":"IMDG-classified cargo in the consolidation or special equipment used in the container","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Oversize & non-standard cargo surcharges","charge_codes":["LSU","NSC","HCF","HWS","DBG"],"charge_codes_str":"LSU, NSC, HCF, HWS, DBG","sub_category":"Cargo characteristics","tier":"Surcharges","trigger":"Cargo dimensions, weight, or special characteristics confirmed at CFS that require non-standard carrier treatment","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Carrier TAD & gateway surcharges","charge_codes":["TAE","TAI","THG","GAC","MCC"],"charge_codes_str":"TAE, TAI, THG, GAC, MCC","sub_category":"Carrier & gateway","tier":"Surcharges","trigger":"Trade area-specific routing, gateway port handling, or miscellaneous carrier-imposed charges","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Vessel schedule change & port omission","charge_codes":["MCC","ERC","OHC","TRC"],"charge_codes_str":"MCC, ERC, OHC, TRC","sub_category":"Vessel & voyage events","tier":"Situational charges","trigger":"Carrier initiates schedule change, port omission, blank sailing, or vessel substitution during transit","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Vessel diversion & emergency deviation","charge_codes":["WAR","ERC","ERI","MCC"],"charge_codes_str":"WAR, ERC, ERI, MCC","sub_category":"Vessel & voyage events","tier":"Situational charges","trigger":"Vessel diverted from planned route due to conflict, emergency, weather, or mechanical failure","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Transshipment delay & missed connection","charge_codes":["TRC","OHC","PCO","ERC"],"charge_codes_str":"TRC, OHC, PCO, ERC","sub_category":"Vessel & voyage events","tier":"Situational charges","trigger":"Cargo misses planned transshipment connection at hub port due to vessel delay or port event","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Carrier general average declaration","charge_codes":["ICL","MCC","DBF"],"charge_codes_str":"ICL, MCC, DBF","sub_category":"Regulatory & compliance events","tier":"Situational charges","trigger":"Carrier declares General Average following a maritime casualty, grounding, fire, or collision","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Customs hold, query & examination during transit","charge_codes":["AMI","RCC","CEI","CDF","AIC"],"charge_codes_str":"AMI, RCC, CEI, CDF, AIC","sub_category":"Regulatory & compliance events","tier":"Situational charges","trigger":"Customs authority issues a hold, query, or examination request based on pre-arrival filing data during transit","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Letter of credit & documentary credit management","charge_codes":["FFF","LCH","DBF","CCF"],"charge_codes_str":"FFF, LCH, DBF, CCF","sub_category":"Regulatory & compliance events","tier":"Situational charges","trigger":"Shipment is subject to letter of credit or documentary credit payment terms","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Cargo loss, damage or contamination claim","charge_codes":["ICL","DCL","SUE","DBF"],"charge_codes_str":"ICL, DCL, SUE, DBF","sub_category":"Cargo events","tier":"Situational charges","trigger":"Cargo loss, damage, or contamination event reported during the ocean transit","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Onforwarding & cargo re-routing during transit","charge_codes":["ONO","OND","TRC","INM"],"charge_codes_str":"ONO, OND, TRC, INM","sub_category":"Cargo events","tier":"Situational charges","trigger":"Shipper or consignee instructs re-routing, onforwarding, or mode change during transit","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"B/L amendment during transit","charge_codes":["BLD","BLF","MAF","SBL"],"charge_codes_str":"BLD, BLF, MAF, SBL","sub_category":"Administrative events","tier":"Situational charges","trigger":"Post-vessel-departure B/L amendment instruction from shipper or consignee, or cargo resale during transit","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Collect freight & credit management during transit","charge_codes":["CCF","INT","DBF","OTF","OTL"],"charge_codes_str":"CCF, INT, DBF, OTF, OTL","sub_category":"Administrative events","tier":"Situational charges","trigger":"Collect freight arrangement, overdue freight account, or disbursement outlay required during transit","phase":"Main Carriage","cw1_group":"Freight (FRT)"},{"service_name":"Vessel arrival & pre-arrival filing confirmation","charge_codes":["AMI","ACD","RCC","MPI","CEI","ENI","ISF","ARI"],"charge_codes_str":"AMI, ACD, RCC, MPI, CEI, ENI, ISF, ARI","sub_category":"Vessel arrival & port operations","tier":"Included by default","trigger":"Every LCL shipment \u2014 mandatory pre-arrival compliance confirmed before vessel berths at destination","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Destination port discharge & terminal handling","charge_codes":["THI","HDI","WHA","ISI","FFI","LHD","TAD"],"charge_codes_str":"THI, HDI, WHA, ISI, FFI, LHD, TAD","sub_category":"Vessel arrival & port operations","tier":"Included by default","trigger":"Every LCL shipment \u2014 destination port and terminal charges always apply on vessel arrival","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Delivery order & master B/L release","charge_codes":["DOR","TRI","BLI","LSC"],"charge_codes_str":"DOR, TRI, BLI, LSC","sub_category":"Vessel arrival & port operations","tier":"Included by default","trigger":"Every LCL shipment \u2014 delivery order is required before the terminal will release the consolidated container","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Destination CFS deconsolidation","charge_codes":["CFI","CLD","HDI","UNL","SXD"],"charge_codes_str":"CFI, CLD, HDI, UNL, SXD","sub_category":"CFS \u2014 deconsolidation","tier":"Included by default","trigger":"Every LCL shipment \u2014 deconsolidation at destination CFS is the defining core destination operation","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Consignment receipt & condition check","charge_codes":["CFI","HDI","SUI"],"charge_codes_str":"CFI, HDI, SUI","sub_category":"CFS \u2014 deconsolidation","tier":"Included by default","trigger":"Every LCL shipment \u2014 mandatory condition check at destination CFS on deconsolidation","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Import regulatory filing management","charge_codes":["AMI","RCC","CEI","MPI","ARI","ENI"],"charge_codes_str":"AMI, RCC, CEI, MPI, ARI, ENI","sub_category":"Import customs & documentation","tier":"Included by default","trigger":"Every LCL import \u2014 destination-specific mandatory regulatory requirements","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Destination documentation & house B/L management","charge_codes":["IDO","ADI","BLI","IVI","OMI","DMI"],"charge_codes_str":"IDO, ADI, BLI, IVI, OMI, DMI","sub_category":"Import customs & documentation","tier":"Included by default","trigger":"Every LCL shipment \u2014 destination documentation always required for customs clearance and cargo release","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Destination invoice & billing","charge_codes":["IVI","ADI","OMI","CFD"],"charge_codes_str":"IVI, ADI, OMI, CFD","sub_category":"Invoicing & billing","tier":"Included by default","trigger":"Every LCL shipment \u2014 issued after destination CFS deconsolidation confirmation","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Destination visibility & POD","charge_codes":["OMI","DMI","POD"],"charge_codes_str":"OMI, DMI, POD","sub_category":"Track & trace","tier":"Included by default","trigger":"Every LCL shipment \u2014 individual HBL tracking from vessel arrival through POD and shipment closure","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Import customs brokerage","charge_codes":["BRK","CCL","CDF","CHF","CEI","CFD","INP","EXA"],"charge_codes_str":"BRK, CCL, CDF, CHF, CEI, CFD, INP, EXA","sub_category":"Import customs & compliance","tier":"Value-added services","trigger":"Consignee does not hold in-house import broker licence or requests customs management for the LCL consignment","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Duty & tax payment management","charge_codes":["DTY","ADT","VAT","DEF","DOF","ODT","DCC","POI"],"charge_codes_str":"DTY, ADT, VAT, DEF, DOF, ODT, DCC, POI","sub_category":"Import customs & compliance","tier":"Value-added services","trigger":"Duty and tax payable on the LCL consignment \u2014 always for dutiable goods at destination","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Bond & fiscal representation management","charge_codes":["CBF","SBF","ISB","FIS","PSP","REC"],"charge_codes_str":"CBF, SBF, ISB, FIS, PSP, REC","sub_category":"Import customs & compliance","tier":"Value-added services","trigger":"USA LCL imports requiring customs bond, or consignee requires fiscal representation in destination country","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Government agency & specialist clearances","charge_codes":["AQA","FDA","FWS","LAC","EPA","PGA","BPF","VET","QUA","GLM","PCD","MIF","MRF","PMT"],"charge_codes_str":"AQA, FDA, FWS, LAC, EPA, PGA, BPF, VET, QUA, GLM, PCD, MIF, MRF, PMT","sub_category":"Import customs & compliance","tier":"Value-added services","trigger":"Regulated LCL commodities requiring government agency approval \u2014 food, agricultural, pharmaceutical, wildlife, or environmental goods","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Duty drawback management","charge_codes":["DRB","REC"],"charge_codes_str":"DRB, REC","sub_category":"Import customs & compliance","tier":"Value-added services","trigger":"LCL goods imported with duty paid that are subsequently re-exported from destination country","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Door delivery & last-mile transport","charge_codes":["DEL","DRD","LHL","BTI","DSD","PPU","SPE","CDI"],"charge_codes_str":"DEL, DRD, LHL, BTI, DSD, PPU, SPE, CDI","sub_category":"Delivery & last mile","tier":"Value-added services","trigger":"Door-to-Door, Port-to-Door, or Warehouse-to-Warehouse service type \u2014 last-mile delivery included in scope","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Reefer & temperature-controlled delivery","charge_codes":["RPD","GEI","TMD","CLI","DRH","DRC"],"charge_codes_str":"RPD, GEI, TMD, CLI, DRH, DRC","sub_category":"Delivery & last mile","tier":"Value-added services","trigger":"Temperature-sensitive LCL consignments \u2014 pharma, perishables, or climate-sensitive goods at destination","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Repack, relabelling & cargo preparation","charge_codes":["UNL","UNP","PLD","LAD","FLC","DOP","WVA"],"charge_codes_str":"UNL, UNP, PLD, LAD, FLC, DOP, WVA","sub_category":"CFS value-added services","tier":"Value-added services","trigger":"Consignee requires repacking, relabelling, or cargo preparation at destination CFS before collection or delivery","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Destination warehousing & storage","charge_codes":["STO","IOI","WRF","WVA","WOH","WHN","WFL","WPL","WAD","WOR"],"charge_codes_str":"STO, IOI, WRF, WVA, WOH, WHN, WFL, WPL, WAD, WOR","sub_category":"Warehousing & distribution","tier":"Value-added services","trigger":"Consignee requires post-clearance storage, distribution, or Warehouse-to-Warehouse service type","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Cargo insurance \u2014 destination cover & claims","charge_codes":["IIN","LCI","ICP","DPD","INS","ADV"],"charge_codes_str":"IIN, LCI, ICP, DPD, INS, ADV","sub_category":"Cargo insurance","tier":"Value-added services","trigger":"Cargo insurance elected at origin \u2014 cover maintained through final destination delivery per LCL consignment","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Destination THC & port charges","charge_codes":["THI","HDI","WHA","ISI","FFI","LHD","TAD","PCI","DAD"],"charge_codes_str":"THI, HDI, WHA, ISI, FFI, LHD, TAD, PCI, DAD","sub_category":"Port & terminal","tier":"Surcharges","trigger":"Every LCL shipment \u2014 destination port and terminal charges always apply on vessel arrival","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Destination CFS handling charges","charge_codes":["CFI","CLD","HDI","UNL","ISC","DOR","BBF"],"charge_codes_str":"CFI, CLD, HDI, UNL, ISC, DOR, BBF","sub_category":"CFS & handling","tier":"Surcharges","trigger":"Every LCL shipment \u2014 destination CFS charges always apply on deconsolidation","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Delivery fuel & road surcharges","charge_codes":["FSI","EFI","DSD","DSI","EMD","MAI","CTI","OVW","NAV","ENV","BFS"],"charge_codes_str":"FSI, EFI, DSD, DSI, EMD, MAI, CTI, OVW, NAV, ENV, BFS","sub_category":"Delivery & road","tier":"Surcharges","trigger":"Last-mile delivery road leg included \u2014 condition-dependent on delivery address, route, and cargo weight per consignment","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Security & pier pass surcharges","charge_codes":["PSC","HMI","CPT","PPI","TAD","SEC"],"charge_codes_str":"PSC, HMI, CPT, PPI, TAD, SEC","sub_category":"Port & terminal","tier":"Surcharges","trigger":"Destination-specific port security and government security programme requirements","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Import regulatory & filing surcharges","charge_codes":["AMI","RCC","CEI","MPI","ARI","WGI","NAV","ISF","ISB"],"charge_codes_str":"AMI, RCC, CEI, MPI, ARI, WGI, NAV, ISF, ISB","sub_category":"Regulatory & compliance","tier":"Surcharges","trigger":"All LCL imports \u2014 destination-specific mandatory filing requirements applied per consignment","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"CFS storage & demurrage \u2014 destination","charge_codes":["STO","DMR","DDD","DET","IOI"],"charge_codes_str":"STO, DMR, DDD, DET, IOI","sub_category":"Demurrage & storage","tier":"Surcharges","trigger":"LCL consignment remains at destination CFS beyond free-time allowance or container held at terminal beyond carrier free time","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Special cargo & handling surcharges \u2014 destination","charge_codes":["DGI","LSU","HWS","NSC","CRI","EQP","HVD","FUE","BPF"],"charge_codes_str":"DGI, LSU, HWS, NSC, CRI, EQP, HVD, FUE, BPF","sub_category":"Cargo characteristics","tier":"Surcharges","trigger":"Specific cargo characteristics or destination country regulations trigger additional handling charges per LCL consignment","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Carrier & co-load destination surcharges","charge_codes":["TAI","MCC","MCD","OND","CED","PRS","OHC"],"charge_codes_str":"TAI, MCC, MCD, OND, CED, PRS, OHC","sub_category":"Carrier & co-load","tier":"Surcharges","trigger":"Trade area-specific carrier pricing, co-load partner handling, or onforwarding arrangements at destination","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Customs examination & CFS scan","charge_codes":["CET","EXA","INP","CDF","AIC","CHF","MSC"],"charge_codes_str":"CET, EXA, INP, CDF, AIC, CHF, MSC","sub_category":"Customs & authority events","tier":"Situational charges","trigger":"Customs authority orders examination based on risk profiling, random selection, intelligence, or pre-arrival filing trigger \u2014 applied per LCL consignment","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Government agency examination & hold \u2014 destination","charge_codes":["AQA","FDA","FWS","LAC","VET","QUA","PCD","GLM","BPF","PGA","MIF","MRF"],"charge_codes_str":"AQA, FDA, FWS, LAC, VET, QUA, PCD, GLM, BPF, PGA, MIF, MRF","sub_category":"Customs & authority events","tier":"Situational charges","trigger":"Government or partner agency orders inspection of specific LCL consignment based on commodity, origin, or risk selection","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Customs penalty, protest & reconciliation","charge_codes":["CUP","PSP","REC","PEF"],"charge_codes_str":"CUP, PSP, REC, PEF","sub_category":"Customs & authority events","tier":"Situational charges","trigger":"Customs authority assesses penalty, issues query, or liquidates LCL entry at variance \u2014 post-clearance event","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Short-shipment, exception & cargo discrepancy","charge_codes":["SUI","DCL","DMI","MII","MSC"],"charge_codes_str":"SUI, DCL, DMI, MII, MSC","sub_category":"CFS events","tier":"Situational charges","trigger":"LCL consignment found to be short-shipped, damaged, misdeclared, or discrepant at destination CFS on deconsolidation","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Extended CFS storage beyond free time","charge_codes":["STO","IOI","WRF"],"charge_codes_str":"STO, IOI, WRF","sub_category":"CFS events","tier":"Situational charges","trigger":"LCL consignment not collected or delivered within CFS free-time allowance after deconsolidation","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"After-hours, attendant & time-slot charges","charge_codes":["AHD","ATD","TBI","WTT","SPE"],"charge_codes_str":"AHD, ATD, TBI, WTT, SPE","sub_category":"CFS events","tier":"Situational charges","trigger":"CFS or delivery operations fall outside standard hours, or driver wait exceeds free time at destination CFS","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Failed delivery, re-delivery & special handling","charge_codes":["SPE","MUI","STI","WTT","AHD","HVD","ESD","CDI"],"charge_codes_str":"SPE, MUI, STI, WTT, AHD, HVD, ESD, CDI","sub_category":"Delivery events","tier":"Situational charges","trigger":"Delivery attempt fails, consignee unavailable, or delivery requires special handling, multiple stops, or after-hours service","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"House B/L amendment & release delay \u2014 destination","charge_codes":["BLD","BLI","DTF","MEI","COI","INT","MBD"],"charge_codes_str":"BLD, BLI, DTF, MEI, COI, INT, MBD","sub_category":"Documentation events","tier":"Situational charges","trigger":"HBL release delayed by payment hold, document query, or consignee issue at destination CFS","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Disbursement, outlay & financial charges","charge_codes":["OTF","OTL","INT","KAM","CMI","MSC","MII"],"charge_codes_str":"OTF, OTL, INT, KAM, CMI, MSC, MII","sub_category":"Documentation events","tier":"Situational charges","trigger":"Forwarder advances costs on consignee's behalf, or overdue account balance accrues interest at destination","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"Cargo loss, damage & insurance claim \u2014 destination","charge_codes":["DCL","ICL","SUI","OTL"],"charge_codes_str":"DCL, ICL, SUI, OTL","sub_category":"Exceptional events","tier":"Situational charges","trigger":"Cargo loss, damage, or contamination discovered at destination CFS, during delivery, or at consignee premises per LCL consignment","phase":"Destination","cw1_group":"Destination (DST)"},{"service_name":"General average contribution \u2014 LCL destination","charge_codes":["ICL","OTL","DCL"],"charge_codes_str":"ICL, OTL, DCL","sub_category":"Exceptional events","tier":"Situational charges","trigger":"Ocean carrier declares General Average \u2014 each LCL consignee must lodge GA security before their individual consignment can be released from the destination CFS","phase":"Destination","cw1_group":"Destination (DST)"}];
+var searchQ='',phaseF='all',tierF='all',subcatF='all';
+var sortCol='phase',sortDir=1,scExpanded=false;
+var MAX_SC=10;
+
+function tcls(t){
+  if(t==='Included by default') return 't-inc';
+  if(t==='Value-added services') return 't-vas';
+  if(t==='Surcharges') return 't-sur';
+  return 't-sit';
+}
+function pcls(p){
+  return p==='Origin'?'p-orig':p==='Main Carriage'?'p-mc':'p-dest';
+}
+function tlbl(t){
+  if(t==='Included by default') return 'Included';
+  if(t==='Value-added services') return 'Value-added';
+  return t;
+}
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function hl(text,q){
+  if(!q) return esc(text);
+  var safe=esc(text);
+  var re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+  return safe.replace(re,'<mark>$1</mark>');
+}
+
+function getFiltered(){
+  var q=searchQ.toLowerCase().trim();
+  return RAW.filter(function(r){
+    if(phaseF!=='all'&&r.phase!==phaseF) return false;
+    if(tierF!=='all'&&r.tier!==tierF) return false;
+    if(subcatF!=='all'&&r.sub_category!==subcatF) return false;
+    if(q){
+      // search across service name, all codes, sub-category, tier, trigger, cw1 group
+      var hay=(r.service_name+' '+r.charge_codes_str+' '+r.sub_category+' '+r.cw1_group+' '+r.tier+' '+r.trigger+' '+r.phase).toLowerCase();
+      return hay.indexOf(q)!==-1;
+    }
+    return true;
+  });
+}
+
+function getSorted(rows){
+  return rows.slice().sort(function(a,b){
+    if(sortCol==='phase'){
+      var ord={Origin:0,'Main Carriage':1,Destination:2};
+      return ((ord[a.phase]||0)-(ord[b.phase]||0))*sortDir;
+    }
+    var av=a[sortCol]||'',bv=b[sortCol]||'';
+    return av.localeCompare(bv)*sortDir;
+  });
+}
+
+function buildSubcats(){
+  var subs={};
+  RAW.forEach(function(r){
+    if((phaseF==='all'||r.phase===phaseF)&&(tierF==='all'||r.tier===tierF))
+      subs[r.sub_category]=true;
+  });
+  var sorted=Object.keys(subs).sort();
+  var container=document.getElementById('sc-pills');
+  var btn=document.getElementById('sc-more');
+  var html='';
+  sorted.forEach(function(s,i){
+    var on=s===subcatF?' on':'';
+    var hide=(!scExpanded&&i>=MAX_SC)?'display:none':'';
+    var extra=(!scExpanded&&i>=MAX_SC)?' sc-extra':'';
+    html+='<span class="sc-pill'+on+extra+'" data-sidx="'+i+'" style="'+hide+'">'+esc(s)+'</span>';
+  });
+  container.innerHTML=html;
+  container._subs=sorted;
+  if(sorted.length>MAX_SC){
+    btn.style.display='inline-block';
+    btn._hidden=sorted.length-MAX_SC;
+    btn.textContent=scExpanded?'Show less ▲':'+'+btn._hidden+' more ▼';
+  } else {
+    btn.style.display='none';
+  }
+}
+
+document.getElementById('sc-more').addEventListener('click',function(){
+  scExpanded=!scExpanded;
+  var h=this._hidden||0;
+  document.querySelectorAll('.sc-extra').forEach(function(el){
+    el.style.display=scExpanded?'inline-block':'none';
+  });
+  this.textContent=scExpanded?'Show less ▲':'+'+h+' more ▼';
+});
+
+document.getElementById('sc-pills').addEventListener('click',function(e){
+  var pill=e.target.closest('.sc-pill');
+  if(!pill) return;
+  var sub=this._subs[parseInt(pill.dataset.sidx,10)];
+  subcatF=(subcatF===sub)?'all':sub;
+  render();
+});
+
+function render(){
+  var q=searchQ.trim();
+  var filtered=getFiltered();
+  var sorted=getSorted(filtered);
+  buildSubcats();
+
+  // compute stats
+  var inc=0,vas=0,sur=0,sit=0,totalCodes=0;
+  filtered.forEach(function(r){
+    totalCodes+=r.charge_codes.length;
+    if(r.tier==='Included by default') inc++;
+    else if(r.tier==='Value-added services') vas++;
+    else if(r.tier==='Surcharges') sur++;
+    else sit++;
+  });
+  document.getElementById('s-svcs').textContent=filtered.length;
+  document.getElementById('s-codes').textContent=totalCodes;
+  document.getElementById('s-inc').textContent=inc;
+  document.getElementById('s-vas').textContent=vas;
+  document.getElementById('s-sur').textContent=sur;
+  document.getElementById('s-sit').textContent=sit;
+  document.getElementById('res-title').innerHTML='Showing <strong>'+filtered.length+'</strong> of <strong>114</strong> services (<strong>'+totalCodes+'</strong> charge codes)';
+  document.getElementById('search-count').textContent=q?filtered.length+' found':'';
+
+  var tbody=document.getElementById('tbody');
+  var tblWrap=document.getElementById('tbl-wrap');
+  var emptyState=document.getElementById('empty-state');
+
+  if(sorted.length===0){
+    tbody.innerHTML='';
+    emptyState.style.display='block';
+    tblWrap.style.display='none';
+    return;
+  }
+  emptyState.style.display='none';
+  tblWrap.style.display='block';
+
+  var html='';
+  sorted.forEach(function(r,i){
+    var tc=tcls(r.tier);
+    var pc=pcls(r.phase);
+    var tl=tlbl(r.tier);
+
+    // render charge code pills — highlight matched ones when searching
+    var codePills='';
+    r.charge_codes.forEach(function(code){
+      var isMatch=q&&code.toLowerCase().indexOf(q.toLowerCase())!==-1;
+      codePills+='<span class="cc-pill'+(isMatch?' hl':'')+'">'+esc(code)+'</span>';
+    });
+
+    // expand panel: larger code display + all fields
+    var expandCodes='';
+    r.charge_codes.forEach(function(code){
+      expandCodes+='<span class="exp-cc">'+esc(code)+'</span>';
+    });
+
+    html+=
+      '<tr data-row="'+i+'">'
+      +'<td class="svc">'+hl(r.service_name,q)+'</td>'
+      +'<td class="codes"><div class="codes-wrap">'+codePills+'</div></td>'
+      +'<td class="sub">'+hl(r.sub_category,q)+'</td>'
+      +'<td><span class="tier-pill '+tc+'">'+tl+'</span></td>'
+      +'<td class="ph-cell"><span class="phase-pill '+pc+'">'+r.phase+'</span></td>'
+      +'<td class="trig">'+hl(r.trigger,q)+'</td>'
+      +'<td><button class="exp-btn" data-row="'+i+'">&#9660; Details</button></td>'
+      +'</tr>'
+      +'<tr class="exp-row" id="exp-'+i+'">'
+      +'<td colspan="7">'
+      +'<div class="exp-inner">'
+      +'<div class="exp-field"><label>Service name</label><p>'+esc(r.service_name)+'</p></div>'
+      +'<div class="exp-field"><label>Sub-category</label><p>'+esc(r.sub_category)+'</p></div>'
+      +'<div class="exp-field"><label>CW1 Group</label><p>'+esc(r.cw1_group)+'</p></div>'
+      +'<div class="exp-field"><label>Phase</label><p><span class="phase-pill '+pc+'">'+esc(r.phase)+'</span></p></div>'
+      +'<div class="exp-field"><label>Tier</label><p><span class="tier-pill '+tc+'">'+esc(r.tier)+'</span></p></div>'
+      +'<div class="exp-field"><label>'+r.charge_codes.length+' Charge code'+(r.charge_codes.length!==1?'s':'')+'</label><div class="exp-codes">'+expandCodes+'</div></div>'
+      +'<div class="exp-field exp-trigger"><label>Trigger / condition</label><p>'+esc(r.trigger)+'</p></div>'
+      +'</div>'
+      +'</td>'
+      +'</tr>';
+  });
+  tbody.innerHTML=html;
+}
+
+// Expand/close row detail
+document.getElementById('tbody').addEventListener('click',function(e){
+  var btn=e.target.closest('.exp-btn');
+  if(!btn) return;
+  var idx=btn.dataset.row;
+  var expRow=document.getElementById('exp-'+idx);
+  if(!expRow) return;
+  var isOpen=expRow.classList.contains('show');
+  // close all
+  document.querySelectorAll('.exp-row.show').forEach(function(r){
+    r.classList.remove('show');
+    var prev=r.previousElementSibling;
+    if(prev){
+      var b=prev.querySelector('.exp-btn');
+      if(b) b.innerHTML='&#9660; Details';
+      prev.classList.remove('expanded-row');
+    }
+  });
+  if(!isOpen){
+    expRow.classList.add('show');
+    btn.innerHTML='&#9650; Close';
+    btn.closest('tr').classList.add('expanded-row');
+  }
+});
+
+// Column sort
+document.querySelectorAll('th.sortable').forEach(function(th){
+  th.addEventListener('click',function(){
+    var col=this.dataset.col;
+    if(sortCol===col) sortDir*=-1; else{sortCol=col;sortDir=1;}
+    document.querySelectorAll('th').forEach(function(t){t.classList.remove('sa','sd');});
+    this.classList.add(sortDir===1?'sa':'sd');
+    document.querySelectorAll('.sort-btn').forEach(function(b){b.classList.remove('on');});
+    var sb=document.querySelector('.sort-btn[data-sort="'+col+'"]');
+    if(sb) sb.classList.add('on');
+    render();
+  });
+});
+
+// Sort buttons
+document.querySelectorAll('.sort-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    sortCol=this.dataset.sort;sortDir=1;
+    document.querySelectorAll('.sort-btn').forEach(function(b){b.classList.remove('on');});
+    this.classList.add('on');
+    document.querySelectorAll('th').forEach(function(t){t.classList.remove('sa','sd');});
+    var th=document.querySelector('th[data-col="'+sortCol+'"]');
+    if(th) th.classList.add('sa');
+    render();
+  });
+});
+
+// Phase filter
+document.getElementById('phase-filters').addEventListener('click',function(e){
+  var btn=e.target.closest('.f-btn');
+  if(!btn) return;
+  phaseF=btn.dataset.phase;subcatF='all';scExpanded=false;
+  document.querySelectorAll('#phase-filters .f-btn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');render();
+});
+
+// Tier filter
+document.getElementById('tier-filters').addEventListener('click',function(e){
+  var btn=e.target.closest('.f-btn');
+  if(!btn) return;
+  tierF=btn.dataset.tier;subcatF='all';scExpanded=false;
+  document.querySelectorAll('#tier-filters .f-btn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');render();
+});
+
+// Search
+var si=document.getElementById('search-input');
+var cb=document.getElementById('clr-btn');
+si.addEventListener('input',function(){
+  searchQ=this.value;
+  cb.className=searchQ.length>0?'clr-btn show':'clr-btn';
+  render();
+});
+cb.addEventListener('click',function(){
+  si.value='';searchQ='';
+  this.className='clr-btn';
+  si.focus();render();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='/'&&document.activeElement!==si){e.preventDefault();si.focus();}
+  if(e.key==='Escape'&&document.activeElement===si) si.blur();
+});
+
+render();
+</script>
+
+<script>
+function reportHeight(){
+  try{
+    var h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight,document.body.offsetHeight);
+    window.parent.postMessage({type:'setHeight',height:h},'*');
+    window.parent.postMessage({height:h},'*');
+  }catch(e){}
+}
+if(document.readyState==='complete'||document.readyState==='interactive'){reportHeight();}
+else{document.addEventListener('DOMContentLoaded',reportHeight);}
+window.addEventListener('load',reportHeight);
+// Report after table renders too
+var _origRender=window.renderHook;
+setTimeout(reportHeight,600);
+setTimeout(reportHeight,1500);
+</script>
+</body>
+</html>
